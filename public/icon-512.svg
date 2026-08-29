@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="oklch(15% 0.015 260)"/>
+  <path d="M368 272A128 128 0 0 1 240 144 96 96 0 1 0 368 272Z" fill="oklch(68% 0.12 270)" opacity="0.9"/>
+  <circle cx="320" cy="192" r="10" fill="oklch(78% 0.1 80)" opacity="0.7"/>
+  <circle cx="376" cy="232" r="8" fill="oklch(78% 0.1 80)" opacity="0.5"/>
+  <circle cx="344" cy="160" r="7" fill="oklch(78% 0.1 80)" opacity="0.6"/>
+</svg>
