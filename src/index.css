@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: oklch(15% 0.015 260);
+  --color-surface: oklch(20% 0.018 260);
+  --color-surface-raised: oklch(24% 0.02 260);
+  --color-fg: oklch(93% 0.006 260);
+  --color-muted: oklch(58% 0.02 260);
+  --color-border: oklch(28% 0.015 260);
+  --color-accent: oklch(62% 0.14 250);
+  --color-accent-glow: oklch(62% 0.14 250 / 0.2);
+  --color-sleep: oklch(68% 0.12 270);
+  --color-sleep-glow: oklch(68% 0.12 270 / 0.25);
+  --color-wake: oklch(78% 0.1 80);
+  --color-wake-glow: oklch(78% 0.1 80 / 0.25);
+  --color-success: oklch(70% 0.15 155);
+  --color-danger: oklch(62% 0.18 25);
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+@keyframes ripple-out {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: oklch(100% 0 0 / 0.25);
+  transform: scale(0);
+  animation: ripple-out 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes clock-breath {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
