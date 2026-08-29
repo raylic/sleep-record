@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { HashRouter, Routes, Route } from 'react-router'
 import { TrackerPage } from './pages/TrackerPage'
 import { CalendarPage } from './pages/CalendarPage'
 import { HistoryPage } from './pages/HistoryPage'
@@ -9,12 +9,12 @@ seedMock()
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<TrackerPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/history" element={<HistoryPage />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
