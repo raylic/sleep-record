@@ -2,7 +2,7 @@ import { useRef } from 'react'
 
 interface ActionButtonProps {
   variant: 'sleep' | 'wake'
-  disabled: boolean
+  disabled?: boolean
   onClick: () => void
 }
 

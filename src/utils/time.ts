@@ -7,6 +7,12 @@ export function todayKey(): string {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
 }
 
+export function nextDayKey(key: string): string {
+  const d = new Date(key + 'T12:00:00')
+  d.setDate(d.getDate() + 1)
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+}
+
 export function dateKey(y: number, m: number, d: number): string {
   return `${y}-${pad2(m + 1)}-${pad2(d)}`
 }
@@ -54,13 +60,15 @@ export function isoToTimeValue(isoStr: string | undefined): string {
   return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`
 }
 
-export function timeValueToIso(key: string, timeVal: string): string {
+export function timeValueToIso(key: string, timeVal: string, wakeTimeVal?: string): string {
   const parts = timeVal.split(':')
   const h = parseInt(parts[0], 10)
   const m = parseInt(parts[1], 10)
   const d = new Date(key + 'T00:00:00')
   d.setHours(h, m, 0, 0)
-  if (h < 12) d.setDate(d.getDate() - 1)
+  if (wakeTimeVal && timeVal >= wakeTimeVal) {
+    d.setDate(d.getDate() - 1)
+  }
   return d.toISOString()
 }
 

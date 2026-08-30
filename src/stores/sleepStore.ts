@@ -1,13 +1,14 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { SleepRecord, SleepRecords } from '../types/sleep'
-import { todayKey } from '../utils/time'
+import { todayKey, nextDayKey } from '../utils/time'
 
 interface SleepState {
   records: SleepRecords
   setRecord: (key: string, record: SleepRecord) => void
   deleteRecord: (key: string) => void
   getToday: () => SleepRecord | undefined
+  getSleepDateKey: () => string
   setTodaySleep: () => void
   setTodayWake: () => void
 }
@@ -33,8 +34,17 @@ export const useSleepStore = create<SleepState>()(
         return get().records[key]
       },
 
+      getSleepDateKey: () => {
+        const now = new Date()
+        const utc8Hour = (now.getUTCHours() + 8) % 24
+        if (utc8Hour >= 22) {
+          return nextDayKey(todayKey())
+        }
+        return todayKey()
+      },
+
       setTodaySleep: () => {
-        const key = todayKey()
+        const key = get().getSleepDateKey()
         const existing = get().records[key]
         set((state) => ({
           records: {
@@ -45,13 +55,13 @@ export const useSleepStore = create<SleepState>()(
       },
 
       setTodayWake: () => {
-        const key = todayKey()
-        const existing = get().records[key]
-        if (!existing?.sleep) return
+        const key = get().getSleepDateKey()
+        const rec = get().records[key]
+        if (!rec?.sleep) return
         set((state) => ({
           records: {
             ...state.records,
-            [key]: { ...existing, wake: new Date().toISOString() },
+            [key]: { ...rec, wake: new Date().toISOString() },
           },
         }))
       },

@@ -60,7 +60,7 @@ export function CalendarPage() {
     } else {
       const existing = records[selectedKey]
       setRecord(selectedKey, {
-        sleep: sleepInput ? timeValueToIso(selectedKey, sleepInput) : existing?.sleep ?? '',
+        sleep: sleepInput ? timeValueToIso(selectedKey, sleepInput, wakeInput || undefined) : existing?.sleep ?? '',
         wake: wakeInput ? timeValueToIso(selectedKey, wakeInput) : existing?.wake ?? '',
       })
     }
